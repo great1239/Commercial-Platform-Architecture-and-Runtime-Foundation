@@ -1,0 +1,140 @@
+asyncapi: 3.1.0
+info:
+  title: CIOP Commercial Platform Events
+  version: 1.0.0
+  description: Representative domain event contracts for CIOP.
+defaultContentType: application/json
+servers:
+  production:
+    host: broker.example.com:9092
+    protocol: kafka
+    description: Deployment-specific Kafka-compatible broker.
+channels:
+  contactChanged:
+    address: ciop.crm.contact.changed.v1
+    messages:
+      ContactChanged:
+        $ref: "#/components/messages/ContactChanged"
+  opportunityStageChanged:
+    address: ciop.sales.opportunity.stage-changed.v1
+    messages:
+      OpportunityStageChanged:
+        $ref: "#/components/messages/OpportunityStageChanged"
+  proposalSent:
+    address: ciop.sales.proposal.sent.v1
+    messages:
+      ProposalSent:
+        $ref: "#/components/messages/ProposalSent"
+operations:
+  sendContactChanged:
+    action: send
+    channel:
+      $ref: "#/channels/contactChanged"
+  receiveContactChanged:
+    action: receive
+    channel:
+      $ref: "#/channels/contactChanged"
+  sendOpportunityStageChanged:
+    action: send
+    channel:
+      $ref: "#/channels/opportunityStageChanged"
+  sendProposalSent:
+    action: send
+    channel:
+      $ref: "#/channels/proposalSent"
+components:
+  messages:
+    ContactChanged:
+      name: ContactChanged
+      title: Contact changed
+      payload:
+        allOf:
+          - $ref: "#/components/schemas/EventEnvelope"
+          - type: object
+            properties:
+              data:
+                type: object
+                required: [contact_id, version]
+                properties:
+                  contact_id:
+                    type: string
+                  version:
+                    type: integer
+    OpportunityStageChanged:
+      name: OpportunityStageChanged
+      title: Opportunity stage changed
+      payload:
+        allOf:
+          - $ref: "#/components/schemas/EventEnvelope"
+          - type: object
+            properties:
+              data:
+                type: object
+                required: [opportunity_id, from_stage, to_stage, version]
+                properties:
+                  opportunity_id:
+                    type: string
+                  from_stage:
+                    type: string
+                  to_stage:
+                    type: string
+                  version:
+                    type: integer
+    ProposalSent:
+      name: ProposalSent
+      title: Proposal sent
+      payload:
+        allOf:
+          - $ref: "#/components/schemas/EventEnvelope"
+          - type: object
+            properties:
+              data:
+                type: object
+                required: [proposal_id, document_version, provider_receipt_id]
+                properties:
+                  proposal_id:
+                    type: string
+                  document_version:
+                    type: integer
+                  provider_receipt_id:
+                    type: string
+  schemas:
+    EventEnvelope:
+      type: object
+      required:
+        - specversion
+        - id
+        - source
+        - type
+        - time
+        - tenantid
+        - traceid
+        - contractversion
+        - data
+      properties:
+        specversion:
+          const: "1.0"
+        id:
+          type: string
+        source:
+          type: string
+        type:
+          type: string
+        time:
+          type: string
+          format: date-time
+        tenantid:
+          type: string
+        traceid:
+          type: string
+        correlationid:
+          type: string
+        causationid:
+          type: string
+        contractversion:
+          type: string
+        partitionkey:
+          type: string
+        data:
+          type: object
+

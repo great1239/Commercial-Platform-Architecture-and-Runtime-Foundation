@@ -1,0 +1,79 @@
+{
+  "catalog_version": "1.0.0",
+  "scope": "phase-2-overall-system-architecture",
+  "layer_count": 12,
+  "layers": [
+    {
+      "id": "L01",
+      "name": "Frontend",
+      "owns": "local UI and session state only",
+      "communicates_via": ["HTTPS", "SSE", "WebSocket when required"]
+    },
+    {
+      "id": "L02",
+      "name": "Backend",
+      "owns": "canonical domain aggregates through module repositories",
+      "communicates_via": ["in-process ports", "REST", "domain events"]
+    },
+    {
+      "id": "L03",
+      "name": "API Layer",
+      "owns": "request metadata, idempotency and protected entry contracts",
+      "communicates_via": ["HTTPS/JSON", "multipart", "signed webhooks"]
+    },
+    {
+      "id": "L04",
+      "name": "Workflow Engine",
+      "owns": "durable execution history, timers, attempts and compensation state",
+      "communicates_via": ["workflow protocol", "task queues", "signals", "domain APIs"]
+    },
+    {
+      "id": "L05",
+      "name": "Integration Layer",
+      "owns": "connector accounts, mapping, cursors, receipts and synchronization state",
+      "communicates_via": ["REST", "webhooks", "events", "files", "CDC"]
+    },
+    {
+      "id": "L06",
+      "name": "Authentication",
+      "owns": "identity links, sessions, authenticators and grants",
+      "communicates_via": ["OIDC", "OAuth", "token exchange", "mTLS"]
+    },
+    {
+      "id": "L07",
+      "name": "Authorization",
+      "owns": "roles, policies, attributes, grants and decision receipts",
+      "communicates_via": ["local policy engine", "policy decision API", "signed bundles"]
+    },
+    {
+      "id": "L08",
+      "name": "Notification Layer",
+      "owns": "notification requests, attempts, receipts and inbox state",
+      "communicates_via": ["events", "workflow tasks", "provider APIs"]
+    },
+    {
+      "id": "L09",
+      "name": "Storage",
+      "owns": "transactional records, objects, streams, indexes and analytical data",
+      "communicates_via": ["SQL", "object API", "broker protocol", "search API"]
+    },
+    {
+      "id": "L10",
+      "name": "Caching",
+      "owns": "disposable derived data, counters, leases and short-lived metadata",
+      "communicates_via": ["Redis protocol", "local memory"]
+    },
+    {
+      "id": "L11",
+      "name": "Audit Logs",
+      "owns": "append-only business and security audit plus evidence references",
+      "communicates_via": ["audit intent", "durable audit stream", "immutable archive"]
+    },
+    {
+      "id": "L12",
+      "name": "Observability",
+      "owns": "telemetry, SLO and runtime health state",
+      "communicates_via": ["OpenTelemetry", "metrics", "logs", "traces", "alerts"]
+    }
+  ]
+}

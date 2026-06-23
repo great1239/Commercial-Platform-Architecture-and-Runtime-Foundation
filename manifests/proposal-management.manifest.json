@@ -1,0 +1,99 @@
+{
+  "capability_id": "proposal-management",
+  "name": "Proposal Management",
+  "version": "1.0.0",
+  "publisher": "ciop.first-party",
+  "platform_contract": ">=1.0.0 <2.0.0",
+  "deployment_models": ["in-process", "remote-service"],
+  "owned_data": [
+    "Proposal",
+    "ProposalVersion",
+    "ProposalDelivery",
+    "SignatureReference"
+  ],
+  "inputs": [
+    {
+      "name": "opportunity and customer references",
+      "source": "opportunity-management and crm",
+      "required": true
+    },
+    {
+      "name": "quote or pricing result",
+      "source": "cpq or Artha adapter",
+      "required": false
+    },
+    {
+      "name": "approved document templates",
+      "source": "document-management",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "immutable proposal version",
+    "approval task",
+    "rendered artifact reference",
+    "delivery receipt",
+    "signature status"
+  ],
+  "permissions": [
+    "proposal.read",
+    "proposal.write",
+    "proposal.send"
+  ],
+  "approval_actions": [
+    "proposal.send",
+    "proposal.discount-override"
+  ],
+  "apis": [
+    {
+      "name": "commercial-platform-api",
+      "spec": "contracts/commercial-platform.openapi.yaml"
+    }
+  ],
+  "events": {
+    "publishes": [
+      "com.ciop.proposal.approved.v1",
+      "com.ciop.proposal.sent.v1"
+    ],
+    "consumes": [
+      "com.ciop.opportunity.stage_changed.v1"
+    ]
+  },
+  "ui": {
+    "routes": [
+      "/sales/proposals"
+    ],
+    "slots": [
+      "sales.workspace.main",
+      "opportunity.detail.documents"
+    ]
+  },
+  "dependencies": [
+    {
+      "capability_id": "document-management",
+      "version": ">=1.0.0 <2.0.0"
+    },
+    {
+      "capability_id": "opportunity-management",
+      "version": ">=1.0.0 <2.0.0"
+    }
+  ],
+  "extension_points": [
+    "proposal templates",
+    "document renderers",
+    "pricing adapters",
+    "clause libraries",
+    "signature providers",
+    "approval matrices",
+    "delivery providers"
+  ],
+  "health": {
+    "liveness": "/live",
+    "readiness": "/ready"
+  },
+  "evidence_obligations": [
+    "proposal.send",
+    "proposal.approve",
+    "proposal.discount-override"
+  ]
+}

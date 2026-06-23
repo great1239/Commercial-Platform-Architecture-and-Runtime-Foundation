@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.ciop.local/schemas/event-envelope/1.0.0",
+  "title": "CIOP CloudEvents-Compatible Event Envelope",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "specversion",
+    "id",
+    "source",
+    "type",
+    "time",
+    "datacontenttype",
+    "tenantid",
+    "traceid",
+    "contractversion",
+    "data"
+  ],
+  "properties": {
+    "specversion": {"const": "1.0"},
+    "id": {"type": "string", "minLength": 8},
+    "source": {"type": "string", "format": "uri-reference"},
+    "type": {
+      "type": "string",
+      "pattern": "^com\\.ciop\\.[a-z0-9_.-]+\\.v[0-9]+$"
+    },
+    "subject": {"type": "string"},
+    "time": {"type": "string", "format": "date-time"},
+    "datacontenttype": {"const": "application/json"},
+    "dataschema": {"type": "string", "format": "uri-reference"},
+    "tenantid": {"type": "string", "minLength": 3},
+    "traceid": {"type": "string", "minLength": 8},
+    "correlationid": {"type": "string"},
+    "causationid": {"type": "string"},
+    "contractversion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "partitionkey": {"type": "string"},
+    "data": {"type": "object"}
+  }
+}
+

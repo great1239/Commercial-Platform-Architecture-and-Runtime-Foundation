@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.0.0",
+  "integration_count": 17,
+  "required_fields": [
+    "purpose",
+    "data_flow",
+    "authentication",
+    "approval_requirements",
+    "failure_handling"
+  ],
+  "shared_controls": {
+    "inbound": [
+      "durable_inbox",
+      "signature_validation",
+      "schema_validation",
+      "duplicate_detection",
+      "checkpoint",
+      "reconciliation"
+    ],
+    "outbound": [
+      "transactional_outbox",
+      "durable_workflow",
+      "authorization",
+      "approval",
+      "idempotency",
+      "provider_receipt"
+    ],
+    "operational": [
+      "health",
+      "freshness",
+      "rate_limits",
+      "backlog",
+      "quarantine",
+      "audit_evidence"
+    ]
+  },
+  "integrations": [
+    {
+      "id": "setu",
+      "name": "SETU",
+      "purpose": "ERP and host-platform exchange for enterprise context and commercial outcomes.",
+      "data_flow": {
+        "direction": "bidirectional",
+        "inbound": ["tenant context", "master references", "orders", "invoice status", "enterprise events"],
+        "outbound": ["approved customer updates", "commercial outcomes", "order requests", "capability links"]
+      },
+      "authentication": ["OIDC token exchange", "workload identity", "mTLS", "signed events"],
+      "approval_requirements": ["tenant connection", "system-of-record mapping", "domain action approval"],
+      "failure_handling": ["deduplicate", "retry", "schema quarantine", "conflict review", "reconciliation"]
+    },
+    {
+      "id": "artha",
+      "name": "Artha",
+      "purpose": "Pricing, finance, budget, tax, credit, invoice, and payment authority.",
+      "data_flow": {
+        "direction": "bidirectional",
+        "inbound": ["price books", "tax rules", "budget", "credit", "invoice and payment status"],
+        "outbound": ["pricing requests", "discount requests", "budget reservations", "billing triggers"]
+      },
+      "authentication": ["workload identity", "mTLS", "short-lived service token", "signed events"],
+      "approval_requirements": ["finance exception", "credit", "budget", "invoice-impacting action"],
+      "failure_handling": ["fail closed on stale authority", "safe read retry", "reservation compensation", "posting reconciliation"]
+    },
+    {
+      "id": "sampada",
+      "name": "Sampada",
+      "purpose": "Catalog, asset, inventory, entitlement, capacity, and resource availability.",
+      "data_flow": {
+        "direction": "bidirectional",
+        "inbound": ["catalog", "availability", "capacity", "eligibility", "allocation status"],
+        "outbound": ["availability checks", "reservations", "commitments", "releases", "demand signals"]
+      },
+      "authentication": ["workload identity", "mTLS or scoped OAuth", "signed events"],
+      "approval_requirements": ["catalog mapping", "constrained reservation", "catalog override"],
+      "failure_handling": ["version check", "reservation expiry", "release compensation", "allocation reconciliation"]
+    },
+    {
+      "id": "niyantran",
+      "name": "Niyantran",
+      "purpose": "Governed tasks, assignments, approvals, controls, and operational decisions.",
+      "data_flow": {
+        "direction": "bidirectional",
+        "inbound": ["task status", "approval decisions", "policy receipts", "completion evidence"],
+        "outbound": ["approval requests", "task requests", "evidence references", "escalations"]
+      },
+      "authentication": ["service identity", "mTLS", "signed governance envelope", "delegation metadata"],
+      "approval_requirements": ["policy-defined approvers", "separation of duty", "workflow mapping"],
+      "failure_handling": ["remain pending", "deduplicate", "reconcile overdue state", "reject invalid decision", "manual review"]
+    },
+    {
+      "id": "logistics",
+      "name": "Logistics",
+      "purpose": "Fulfillment feasibility, shipment or service execution, and delivery status.",
+      "data_flow": {
+        "direction": "bidirectional",
+        "inbound": ["feasibility", "milestones", "ETA", "exceptions", "proof of delivery"],
+        "outbound": ["fulfillment order", "destination", "service level", "cancellation", "return"]
+      },
+      "authentication": ["OAuth or workload credential", "secrets manager", "signed webhook"],
+      "approval_requirements": ["binding fulfillment", "expedite", "address change", "cancellation exception"],
+      "failure_handling": ["durable webhook", "circuit breaker", "idempotent retry", "milestone backfill", "order reconciliation"]
+    },
+    {
+      "id": "email",
+      "name": "Email",
+      "purpose": "Commercial email delivery, replies, and engagement evidence.",
+      "data_flow": {
+        "direction": "bidirectional",
+        "inbound": ["delivery", "bounce", "complaint", "reply", "thread metadata", "opt-out"],
+        "outbound": ["individual message", "campaign message", "attachment or secure link", "schedule"]
+      },
+      "authentication": ["delegated OAuth", "approved service identity", "DKIM", "SPF", "DMARC"],
+      "approval_requirements": ["connection grant", "verified domain", "consent", "content or campaign approval"],
+      "failure_handling": ["idempotent message key", "transient retry", "bounce suppression", "complaint suppression", "send reconciliation"]
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "purpose": "Availability, meetings, invitations, responses, and meeting updates.",
+      "data_flow": {
+        "direction": "bidirectional",
+        "inbound": ["free busy", "event details", "attendee response", "cancellation", "event version"],
+        "outbound": ["create meeting", "update meeting", "cancel meeting", "invite", "conference request"]
+      },
+      "authentication": ["delegated OAuth", "least-privilege scopes", "approved application permission"],
+      "approval_requirements": ["user or admin grant", "external attendee policy", "recording or transcription"],
+      "failure_handling": ["ETag concurrency", "conflict review", "subscription renewal", "incremental resync", "duplicate prevention"]
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "purpose": "Approved template and conversational business messaging.",
+      "data_flow": {
+        "direction": "bidirectional",
+        "inbound": ["messages", "delivery and read receipts", "template status", "quality status", "opt-out"],
+        "outbound": ["template message", "session reply", "permitted media", "status query"]
+      },
+      "authentication": ["business account authorization", "provider OAuth or token", "signed webhook"],
+      "approval_requirements": ["explicit consent", "approved template", "campaign approval", "sender onboarding"],
+      "failure_handling": ["template rejection", "opt-out enforcement", "retryable error policy", "quality suspension", "message reconciliation"]
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "purpose": "Approved organization publishing and supported lead or advertising exchange.",
+      "data_flow": {
+        "direction": "bidirectional within granted products",
+        "inbound": ["publication status", "supported analytics", "approved lead or ad data"],
+        "outbound": ["organization post", "media", "supported campaign or lead-form configuration"]
+      },
+      "authentication": ["LinkedIn OAuth", "approved products", "organization role check"],
+      "approval_requirements": ["tenant admin", "application product", "page admin", "content and campaign approval"],
+      "failure_handling": ["permission degradation", "quota-aware retry", "manual publication review", "state reconciliation", "scope drift alert"]
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "purpose": "Supported business publishing and engagement capture.",
+      "data_flow": {
+        "direction": "bidirectional within granted products",
+        "inbound": ["publication status", "media IDs", "supported comments and mentions", "analytics"],
+        "outbound": ["media container", "caption", "publication command", "supported moderation action"]
+      },
+      "authentication": ["Meta OAuth", "business and page grants", "signed webhook"],
+      "approval_requirements": ["account admin", "content and brand", "media rights", "outreach consent"],
+      "failure_handling": ["media validation", "quota-aware retry", "container recreation", "webhook replay", "publication reconciliation"]
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "purpose": "Approved video publishing, processing-state tracking, and analytics.",
+      "data_flow": {
+        "direction": "bidirectional",
+        "inbound": ["upload state", "processing state", "video ID", "policy status", "analytics"],
+        "outbound": ["video", "metadata", "thumbnail", "playlist", "visibility", "schedule", "captions"]
+      },
+      "authentication": ["Google OAuth", "channel-scoped grant", "encrypted refresh token"],
+      "approval_requirements": ["channel owner", "content", "brand", "legal and rights", "publication"],
+      "failure_handling": ["resumable upload", "checksum", "processing poll", "quota controls", "video reconciliation"]
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "purpose": "Selected repository artifacts, issues, projects, releases, and technical evidence.",
+      "data_flow": {
+        "direction": "bidirectional within selected repositories",
+        "inbound": ["repository metadata", "issues", "projects", "pull request or release references", "webhooks"],
+        "outbound": ["approved issue", "comment", "project reference", "status link", "evidence reference"]
+      },
+      "authentication": ["GitHub App", "short-lived installation token", "delegated OAuth when needed", "webhook signature"],
+      "approval_requirements": ["organization installation", "repository selection", "permission review", "private content ingestion"],
+      "failure_handling": ["webhook deduplication", "backfill", "rate-limit handling", "permission drift alert", "remote-create reconciliation"]
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "purpose": "Approved synchronization of pages and databases containing briefs, playbooks, and knowledge.",
+      "data_flow": {
+        "direction": "bidirectional within shared collections",
+        "inbound": ["page or database content", "properties", "versions", "references"],
+        "outbound": ["approved page", "database record", "status update", "commercial link"]
+      },
+      "authentication": ["Notion OAuth or integration token", "explicit page and database grant"],
+      "approval_requirements": ["workspace install", "collection sharing", "mapping", "publication or import"],
+      "failure_handling": ["version check", "rate-limit retry", "partial sync report", "unsupported-block quarantine", "edit conflict review"]
+    },
+    {
+      "id": "google-workspace",
+      "name": "Google Workspace",
+      "purpose": "Governed Gmail, Calendar, Drive, Docs, and directory integration.",
+      "data_flow": {
+        "direction": "bidirectional by enabled service",
+        "inbound": ["messages", "events", "files", "documents", "directory references", "change notifications"],
+        "outbound": ["email", "meeting", "file", "document update", "comment", "shared link"]
+      },
+      "authentication": ["Google OAuth", "approved service account", "approved domain-wide delegation"],
+      "approval_requirements": ["user or domain admin", "service scopes", "shared drive or directory", "sensitive or bulk access"],
+      "failure_handling": ["per-service checkpoint", "watch renewal", "bounded backfill", "quota handling", "revocation suspension"]
+    },
+    {
+      "id": "microsoft-365",
+      "name": "Microsoft 365",
+      "purpose": "Governed Outlook, Calendar, OneDrive, SharePoint, Teams, and directory integration.",
+      "data_flow": {
+        "direction": "bidirectional by enabled service",
+        "inbound": ["messages", "events", "files", "sites", "Teams references", "directory objects", "delta results"],
+        "outbound": ["mail", "meeting", "file", "site or list update", "Teams notification", "shared link"]
+      },
+      "authentication": ["Microsoft Entra OAuth", "delegated permission", "approved application permission", "managed identity or certificate"],
+      "approval_requirements": ["user or tenant admin", "site or team owner", "directory scope", "sharing or export"],
+      "failure_handling": ["delta checkpoint", "subscription renewal", "throttle handling", "revocation suspension", "per-service isolation"]
+    },
+    {
+      "id": "voice-platform",
+      "name": "Voice Platform",
+      "purpose": "Approved calls, recordings, transcripts, and call dispositions.",
+      "data_flow": {
+        "direction": "bidirectional",
+        "inbound": ["call state", "duration", "disposition", "recording reference", "transcript", "consent marker"],
+        "outbound": ["call request", "destination", "caller identity", "script", "recording settings", "callback"]
+      },
+      "authentication": ["workload identity", "provider credential", "signed callback", "number and purpose scope"],
+      "approval_requirements": ["outbound consent", "jurisdiction and quiet hours", "caller identity", "recording and transcription"],
+      "failure_handling": ["call-state reconciliation", "no blind redial", "recording quarantine", "independent transcript retry", "manual disposition"]
+    },
+    {
+      "id": "knowledge-platform",
+      "name": "Knowledge Platform",
+      "purpose": "Governed retrieval and publication of trusted commercial knowledge.",
+      "data_flow": {
+        "direction": "bidirectional",
+        "inbound": ["permission-filtered result", "content", "citation", "source version", "classification"],
+        "outbound": ["approved article", "playbook", "metadata", "taxonomy", "supersession", "retirement", "index command"]
+      },
+      "authentication": ["workload identity", "collection and classification scopes", "delegated actor context", "signed events"],
+      "approval_requirements": ["collection access", "knowledge publication", "classification and legal review", "AI index inclusion"],
+      "failure_handling": ["citation requirement", "stale-index warning", "permission fail closed", "classification quarantine", "authority conflict review"]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "catalog_version": "1.0.0",
+  "scope": "phase-3-attachable-capability-boundaries",
+  "capability_count": 11,
+  "capabilities": [
+    {
+      "id": "crm",
+      "inputs": ["account commands", "contact/affiliation events", "commercial lifecycle events", "ERP master-data changes"],
+      "outputs": ["accounts", "customer 360 projection", "ownership/lifecycle events", "merge review requests"],
+      "apis": ["/api/v1/accounts", "/api/v1/accounts/{id}/customer-360", "/api/v1/accounts/{id}/timeline"],
+      "dependencies": ["tenant", "identity", "policy", "event-bus", "audit-evidence"],
+      "extension_points": ["account field packs", "lifecycle models", "relationship types", "merge providers", "timeline cards"]
+    },
+    {
+      "id": "campaign-management",
+      "inputs": ["campaign brief", "audience reference", "content versions", "consent/policy posture", "channel availability"],
+      "outputs": ["campaign plan", "activation jobs", "campaign state events", "performance inputs"],
+      "apis": ["/api/v1/campaigns", "/api/v1/campaigns/{id}:validate", "/api/v1/campaigns/{id}:activate"],
+      "dependencies": ["crm/audience", "consent-policy", "documents", "workflow", "integration-hub"],
+      "extension_points": ["campaign types", "journey steps", "channel planners", "approval matrices", "attribution providers"]
+    },
+    {
+      "id": "social-publishing",
+      "inputs": ["approved content version", "social account reference", "provider constraints", "approval posture"],
+      "outputs": ["publication job", "provider receipt", "published-content hash", "engagement events"],
+      "apis": ["/api/v1/social-publications", "/api/v1/social-publications/{id}:schedule", "/api/v1/social-publications/{id}:reconcile"],
+      "dependencies": ["documents", "integration-hub", "workflow", "policy-approval", "audit-evidence"],
+      "extension_points": ["provider adapters", "media transforms", "brand validators", "moderation providers", "engagement collectors"]
+    },
+    {
+      "id": "lead-management",
+      "inputs": ["forms/imports/referrals", "match candidates", "consent posture", "enrichment and scoring signals"],
+      "outputs": ["lead", "qualification", "assignment", "nurture request", "conversion references"],
+      "apis": ["/api/v1/leads", "/api/v1/leads/{id}:qualify", "/api/v1/leads/{id}:convert"],
+      "dependencies": ["tenant-identity-policy", "crm/contact", "consent", "workflow", "integration-hub"],
+      "extension_points": ["source adapters", "validators", "enrichers", "scoring providers", "assignment strategies", "conversion mappings"]
+    },
+    {
+      "id": "contact-management",
+      "inputs": ["manual/imported contact data", "account affiliations", "identity-match candidates", "consent events"],
+      "outputs": ["canonical contact", "contact points", "affiliations", "duplicate review", "eligibility projection"],
+      "apis": ["/api/v1/contacts", "/api/v1/contacts/{id}/affiliations", "/api/v1/contacts/{id}:request-merge"],
+      "dependencies": ["tenant-identity-policy", "crm", "consent", "integration-hub", "audit-evidence"],
+      "extension_points": ["field packs", "contact validators", "identity matching", "duplicate detection", "relationship types"]
+    },
+    {
+      "id": "opportunity-management",
+      "inputs": ["opportunity commands", "lead reference", "account/contact references", "product/price references", "activity events"],
+      "outputs": ["opportunity state", "stage history", "risk posture", "quote/proposal requests", "won/lost handoff"],
+      "apis": ["/api/v1/opportunities", "/api/v1/opportunities/{id}:change-stage", "/api/v1/opportunities/{id}:close"],
+      "dependencies": ["crm/contact", "identity-policy", "workflow", "product-catalog", "event-bus"],
+      "extension_points": ["stage models", "sales methodologies", "risk calculators", "approval rules", "stakeholder maps"]
+    },
+    {
+      "id": "proposal-management",
+      "inputs": ["opportunity/customer references", "quote/pricing result", "template/clause versions", "approval policy"],
+      "outputs": ["proposal versions", "approval tasks", "rendered artifact", "delivery receipt", "signature state"],
+      "apis": ["/api/v1/proposals", "/api/v1/proposals/{id}:submit-for-approval", "/api/v1/proposals/{id}:send"],
+      "dependencies": ["opportunity/crm/contact", "documents", "workflow-policy", "integration-hub", "audit-evidence"],
+      "extension_points": ["templates", "renderers", "pricing adapters", "clause libraries", "signature providers", "approval matrices"]
+    },
+    {
+      "id": "calendar-meetings",
+      "inputs": ["organizers/participants", "related record reference", "provider availability", "timezone/policy", "recording consent"],
+      "outputs": ["meeting", "provider event reference", "invitations", "summary", "action-item commands"],
+      "apis": ["/api/v1/meetings", "/api/v1/meetings:find-times", "/api/v1/meetings/{id}:schedule"],
+      "dependencies": ["identity/contact", "calendar connector", "notification", "consent-policy", "task capability"],
+      "extension_points": ["calendar providers", "conferencing providers", "scheduling algorithms", "transcription", "meeting templates"]
+    },
+    {
+      "id": "ai-assistant-panel",
+      "inputs": ["user request", "workspace context", "authorized knowledge/projections", "model/tool policy"],
+      "outputs": ["grounded answer", "recommendation", "draft", "citations", "tool receipt", "domain command request"],
+      "apis": ["/api/v1/assistant/sessions", "/api/v1/assistant/sessions/{id}/messages", "/api/v1/assistant/recommendations/{id}:apply"],
+      "dependencies": ["commercial-ai-gateway", "identity-policy", "search-knowledge", "domain read APIs", "evidence"],
+      "extension_points": ["model providers", "prompt packs", "workspace skills", "tools", "retrieval sources", "evaluation suites"]
+    },
+    {
+      "id": "analytics",
+      "inputs": ["domain events", "approved CDC/batch data", "metric definitions", "connector performance events"],
+      "outputs": ["projections", "versioned metrics", "dashboards", "anomalies", "forecast snapshots", "exports"],
+      "apis": ["/api/v1/analytics/metrics/{metric_id}", "/api/v1/analytics/queries", "/api/v1/analytics/exports"],
+      "dependencies": ["event-bus", "warehouse", "identity-policy", "data-governance", "observability"],
+      "extension_points": ["metric packs", "projection builders", "BI adapters", "anomaly detectors", "forecast providers", "widgets"]
+    },
+    {
+      "id": "document-management",
+      "inputs": ["uploaded/generated bytes", "document type and record link", "classification/retention policy", "legal hold command"],
+      "outputs": ["document metadata", "immutable versions", "signed object references", "scan/classification state", "renditions"],
+      "apis": ["/api/v1/documents", "/api/v1/documents/{id}/versions", "/api/v1/documents/{id}:legal-hold"],
+      "dependencies": ["object-storage", "identity-policy", "malware-DLP", "data-governance", "audit-evidence"],
+      "extension_points": ["storage providers", "scanners", "extractors", "OCR", "renderers", "signature providers", "retention policies"]
+    }
+  ]
+}

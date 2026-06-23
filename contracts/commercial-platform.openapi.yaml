@@ -1,0 +1,245 @@
+openapi: 3.1.0
+info:
+  title: CIOP Commercial Platform API
+  version: 1.0.0
+  description: Representative public contract for the Commercial Intelligence and Operations Platform.
+servers:
+  - url: https://api.example.com/api/v1
+security:
+  - oidc: []
+paths:
+  /contacts:
+    get:
+      operationId: listContacts
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - name: cursor
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Contact page
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Contact"
+                  next_cursor:
+                    type: [string, "null"]
+    post:
+      operationId: createContact
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateContact"
+      responses:
+        "201":
+          description: Created contact
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contact"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /opportunities:
+    post:
+      operationId: createOpportunity
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOpportunity"
+      responses:
+        "201":
+          description: Created opportunity
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Opportunity"
+  /proposals/{proposal_id}:send:
+    post:
+      operationId: sendProposal
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - name: proposal_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: If-Match
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        "202":
+          description: Workflow accepted or awaiting approval
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkflowReceipt"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /workflows/{workflow_id}:
+    get:
+      operationId: getWorkflow
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - name: workflow_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Workflow status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkflowReceipt"
+components:
+  securitySchemes:
+    oidc:
+      type: openIdConnect
+      openIdConnectUrl: https://identity.example.com/.well-known/openid-configuration
+  parameters:
+    TenantId:
+      name: X-Tenant-ID
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 3
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 8
+        maxLength: 200
+  responses:
+    Forbidden:
+      description: Actor or policy is not authorized
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Conflict:
+      description: Version, state, duplicate, or idempotency conflict
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+  schemas:
+    Contact:
+      type: object
+      required: [id, tenant_id, display_name, version]
+      properties:
+        id:
+          type: string
+        tenant_id:
+          type: string
+        display_name:
+          type: string
+        primary_email:
+          type: [string, "null"]
+          format: email
+        version:
+          type: integer
+          minimum: 1
+    CreateContact:
+      type: object
+      additionalProperties: false
+      required: [display_name]
+      properties:
+        display_name:
+          type: string
+          minLength: 1
+        primary_email:
+          type: [string, "null"]
+          format: email
+        account_id:
+          type: [string, "null"]
+    Opportunity:
+      type: object
+      required: [id, tenant_id, account_id, name, stage, version]
+      properties:
+        id:
+          type: string
+        tenant_id:
+          type: string
+        account_id:
+          type: string
+        name:
+          type: string
+        stage:
+          type: string
+        value:
+          type: [number, "null"]
+        currency:
+          type: [string, "null"]
+        version:
+          type: integer
+    CreateOpportunity:
+      type: object
+      additionalProperties: false
+      required: [account_id, name, stage]
+      properties:
+        account_id:
+          type: string
+        name:
+          type: string
+        stage:
+          type: string
+        value:
+          type: [number, "null"]
+        currency:
+          type: [string, "null"]
+    WorkflowReceipt:
+      type: object
+      required: [workflow_id, state, trace_id]
+      properties:
+        workflow_id:
+          type: string
+        state:
+          enum: [ACCEPTED, RUNNING, AWAITING_APPROVAL, SUCCEEDED, FAILED, CANCELLED]
+        trace_id:
+          type: string
+        approval_id:
+          type: [string, "null"]
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, trace_id, retryable]
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            trace_id:
+              type: string
+            retryable:
+              type: boolean
+

@@ -1,0 +1,352 @@
+{
+  "schema_version": "1.0.0",
+  "runtime_area_count": 13,
+  "runtime_areas": [
+    {
+      "id": "environment-structure",
+      "name": "Environment structure",
+      "owner": "Platform Engineering",
+      "purpose": "Separate delivery stages, credentials, data, and production failure domains.",
+      "controls": [
+        "separate accounts and networks",
+        "immutable artifact promotion",
+        "production cells",
+        "staging rehearsal",
+        "just-in-time access"
+      ],
+      "failure_behavior": [
+        "block cross-environment routing",
+        "stop invalid promotion",
+        "contain cell failure"
+      ],
+      "evidence": [
+        "artifact identity",
+        "promotion record",
+        "environment policy result",
+        "access audit"
+      ]
+    },
+    {
+      "id": "configuration-management",
+      "name": "Configuration management",
+      "owner": "Platform Engineering",
+      "purpose": "Version, validate, roll out, observe, and restore non-secret runtime settings.",
+      "controls": [
+        "schema validation",
+        "deterministic precedence",
+        "difference preview",
+        "canary rollout",
+        "automatic rollback",
+        "override expiry"
+      ],
+      "failure_behavior": [
+        "reject invalid or unsigned configuration",
+        "retain last known valid version",
+        "fail closed on expired security configuration"
+      ],
+      "evidence": [
+        "configuration version",
+        "actor and approval",
+        "affected scope",
+        "rollout result"
+      ]
+    },
+    {
+      "id": "secrets-management",
+      "name": "Secrets management",
+      "owner": "Security Engineering",
+      "purpose": "Protect credentials, certificates, signing keys, and encryption keys through their lifecycle.",
+      "controls": [
+        "secret references only",
+        "workload identity",
+        "KMS or HSM",
+        "tenant and service scope",
+        "rotation overlap",
+        "secret scanning",
+        "redaction"
+      ],
+      "failure_behavior": [
+        "block dependent startup or action",
+        "suspend revoked connector",
+        "preserve backlog",
+        "audit break-glass access"
+      ],
+      "evidence": [
+        "secret version reference",
+        "rotation event",
+        "revocation event",
+        "break-glass record"
+      ]
+    },
+    {
+      "id": "logging",
+      "name": "Logging",
+      "owner": "Service Owners",
+      "purpose": "Provide structured diagnostics without leaking sensitive or cross-tenant data.",
+      "controls": [
+        "versioned log schema",
+        "correlation identifiers",
+        "collector redaction",
+        "encrypted transport",
+        "tenant-aware access",
+        "retention policy"
+      ],
+      "failure_behavior": [
+        "bounded local buffering",
+        "diagnostic sampling",
+        "do not crash service for log sink outage",
+        "use separate fail-closed audit path"
+      ],
+      "evidence": [
+        "log schema version",
+        "redaction policy",
+        "collector health",
+        "retention record"
+      ]
+    },
+    {
+      "id": "monitoring",
+      "name": "Monitoring",
+      "owner": "Site Reliability Engineering",
+      "purpose": "Detect user impact, SLO burn, security risk, data-integrity risk, and capacity exhaustion.",
+      "controls": [
+        "golden signals",
+        "business signals",
+        "journey SLOs",
+        "error budgets",
+        "actionable alerts",
+        "dead-man monitoring"
+      ],
+      "failure_behavior": [
+        "alert on monitoring loss",
+        "deduplicate and group incidents",
+        "route by owner and severity"
+      ],
+      "evidence": [
+        "SLO definition",
+        "dashboard",
+        "alert history",
+        "runbook link"
+      ]
+    },
+    {
+      "id": "audit-trails",
+      "name": "Audit trails",
+      "owner": "Security and Governance",
+      "purpose": "Preserve immutable evidence of consequential business and administrative activity.",
+      "controls": [
+        "append-only storage",
+        "hash or signature integrity",
+        "separate read and write authority",
+        "retention lock",
+        "policy and approval references",
+        "signed export"
+      ],
+      "failure_behavior": [
+        "fail closed for protected mutations",
+        "permit only policy-approved low-risk reads",
+        "preserve audit intent"
+      ],
+      "evidence": [
+        "actor",
+        "resource version",
+        "policy decision",
+        "approval",
+        "input and output hashes",
+        "outcome"
+      ]
+    },
+    {
+      "id": "health-checks",
+      "name": "Health checks",
+      "owner": "Service Owners",
+      "purpose": "Admit traffic and work only when a component is alive, initialized, compatible, and safe.",
+      "controls": [
+        "liveness",
+        "startup",
+        "readiness",
+        "behavioral dependency probes",
+        "workflow heartbeat",
+        "connector health",
+        "policy and evidence health"
+      ],
+      "failure_behavior": [
+        "restart unresponsive process",
+        "remove unsafe instance from routing",
+        "degrade only affected capability",
+        "stabilize probe flapping"
+      ],
+      "evidence": [
+        "observed version",
+        "latency",
+        "last success",
+        "failure reason",
+        "probe history"
+      ]
+    },
+    {
+      "id": "scaling",
+      "name": "Scaling",
+      "owner": "Site Reliability and Data Platform",
+      "purpose": "Match capacity to workload while preserving fairness, ordering, idempotency, and provider limits.",
+      "controls": [
+        "horizontal stateless scaling",
+        "queue-specific worker pools",
+        "database connection limits",
+        "tenant quotas",
+        "weighted fair queues",
+        "backpressure",
+        "safe scale-down drain"
+      ],
+      "failure_behavior": [
+        "shed optional and bulk work first",
+        "throttle noisy tenant",
+        "preserve critical commands",
+        "avoid duplicate work amplification"
+      ],
+      "evidence": [
+        "capacity test",
+        "autoscaling decision",
+        "quota action",
+        "backpressure metric"
+      ]
+    },
+    {
+      "id": "tenant-isolation",
+      "name": "Tenant isolation",
+      "owner": "Security and Platform Engineering",
+      "purpose": "Prevent cross-tenant data access, inference, and resource exhaustion.",
+      "controls": [
+        "token-bound tenant context",
+        "gateway consistency check",
+        "row-level or dedicated data isolation",
+        "tenant-scoped cache and search",
+        "event and object authorization",
+        "AI retrieval filtering",
+        "capacity isolation"
+      ],
+      "failure_behavior": [
+        "reject missing tenant context",
+        "reject routing mismatch",
+        "isolate affected tenant or cell on suspected leakage"
+      ],
+      "evidence": [
+        "isolation test result",
+        "policy denial",
+        "support impersonation record",
+        "production canary result"
+      ]
+    },
+    {
+      "id": "plugin-loading",
+      "name": "Plugin loading",
+      "owner": "Capability Platform",
+      "purpose": "Load only trusted, compatible, permission-bounded extensions using appropriate isolation.",
+      "controls": [
+        "signature and digest validation",
+        "SBOM and vulnerability review",
+        "permission grant",
+        "dependency and migration validation",
+        "canary tenant",
+        "kill switch",
+        "drain before disable"
+      ],
+      "failure_behavior": [
+        "reject invalid artifact",
+        "disable crash-looping plugin",
+        "restore prior compatible version",
+        "preserve historical data"
+      ],
+      "evidence": [
+        "publisher",
+        "artifact digest",
+        "permission grant",
+        "activation plan",
+        "tenant rollout result"
+      ]
+    },
+    {
+      "id": "module-discovery",
+      "name": "Module discovery",
+      "owner": "Capability Registry",
+      "purpose": "Find and resolve module metadata and compatibility without executing code.",
+      "controls": [
+        "metadata-only discovery",
+        "manifest schema validation",
+        "trust verification",
+        "deployment filtering",
+        "dependency resolution",
+        "cycle and collision detection",
+        "deterministic activation plan"
+      ],
+      "failure_behavior": [
+        "reject incompatible graph with reasons",
+        "continue existing modules on last verified graph",
+        "require approval before artifact retrieval"
+      ],
+      "evidence": [
+        "manifest version",
+        "trust result",
+        "dependency graph",
+        "compatibility result",
+        "activation explanation"
+      ]
+    },
+    {
+      "id": "runtime-observability",
+      "name": "Runtime observability",
+      "owner": "Site Reliability and Product Operations",
+      "purpose": "Correlate technical, workflow, connector, AI, audit, and business signals end to end.",
+      "controls": [
+        "OpenTelemetry context",
+        "shared semantic attributes",
+        "trace propagation",
+        "tail-based sampling",
+        "cardinality limits",
+        "privacy-aware access",
+        "change correlation"
+      ],
+      "failure_behavior": [
+        "buffer telemetry within limits",
+        "monitor collectors independently",
+        "pause high-risk changes when required coverage is absent"
+      ],
+      "evidence": [
+        "trace",
+        "service map",
+        "SLO dashboard",
+        "incident timeline",
+        "change comparison"
+      ]
+    },
+    {
+      "id": "recovery-strategy",
+      "name": "Recovery strategy",
+      "owner": "Site Reliability, Data, and Security",
+      "purpose": "Restore safe service and trustworthy data after failure, corruption, bad change, or incident.",
+      "controls": [
+        "point-in-time recovery",
+        "versioned object storage",
+        "configuration and policy backup",
+        "event replay window",
+        "cell failover",
+        "external-effect reconciliation",
+        "restore rehearsal"
+      ],
+      "failure_behavior": [
+        "contain before recovery",
+        "preserve forensic evidence",
+        "validate invariants and isolation",
+        "reopen traffic gradually"
+      ],
+      "evidence": [
+        "backup result",
+        "restore test",
+        "RPO measurement",
+        "RTO measurement",
+        "reconciliation report",
+        "recovery approval"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "catalog_version": "1.0.0",
+  "scope": "phase-3-required-attachable-capabilities",
+  "capability_count": 11,
+  "platform_contract": "1.0.0",
+  "capabilities": [
+    {
+      "capability_id": "crm",
+      "name": "CRM and Customer 360",
+      "version": "1.0.0",
+      "owner": "Customer Platform",
+      "owns": ["Account", "AccountHierarchy", "AccountOwnership", "CustomerLifecycle", "Customer360Projection"],
+      "depends_on": ["identity", "tenant-control", "integration-hub", "audit-evidence"],
+      "publishes": ["com.ciop.account.changed.v1", "com.ciop.contact.changed.v1", "com.ciop.consent.changed.v1"]
+    },
+    {
+      "capability_id": "campaign-management",
+      "name": "Campaign Management",
+      "version": "1.0.0",
+      "owner": "Campaign Platform",
+      "owns": ["Campaign", "CampaignVersion", "AudienceReference", "ChannelPlan", "JourneyDefinition", "CampaignSchedule"],
+      "depends_on": ["crm", "workflow-approvals", "document-management", "analytics"],
+      "publishes": ["com.ciop.campaign.activated.v1", "com.ciop.campaign.paused.v1"]
+    },
+    {
+      "capability_id": "social-publishing",
+      "name": "Social Publishing",
+      "version": "1.0.0",
+      "owner": "Campaign Platform",
+      "owns": ["SocialPublication", "PublicationVersion", "PublicationSchedule", "ProviderReceipt", "ModerationDisposition"],
+      "depends_on": ["campaign-management", "document-management", "integration-hub", "workflow-approvals"],
+      "publishes": ["com.ciop.social.publication_sent.v1", "com.ciop.social.publication_failed.v1"]
+    },
+    {
+      "capability_id": "lead-management",
+      "name": "Lead Management",
+      "version": "1.0.0",
+      "owner": "Revenue Operations",
+      "owns": ["Lead", "Qualification", "LeadScore", "LeadAssignment", "NurtureState", "ConversionRecord"],
+      "depends_on": ["crm", "workflow-approvals", "campaign-management", "integration-hub"],
+      "publishes": ["com.ciop.lead.qualified.v1", "com.ciop.lead.converted.v1"]
+    },
+    {
+      "capability_id": "contact-management",
+      "name": "Contact Management",
+      "version": "1.0.0",
+      "owner": "Customer Platform",
+      "owns": ["Contact", "ContactPoint", "Affiliation", "Relationship", "IdentityMatch", "DuplicateCandidate"],
+      "depends_on": ["crm", "identity", "integration-hub"],
+      "publishes": ["com.ciop.contact.created.v1", "com.ciop.contact.merged.v1"]
+    },
+    {
+      "capability_id": "opportunity-management",
+      "name": "Opportunity Management",
+      "version": "1.0.0",
+      "owner": "Revenue Operations",
+      "owns": ["Opportunity", "StageHistory", "OpportunityStakeholder", "ProductInterest", "ValueSnapshot", "Risk", "CloseOutcome"],
+      "depends_on": ["crm", "lead-management", "calendar-meetings", "workflow-approvals"],
+      "publishes": ["com.ciop.opportunity.stage_changed.v1", "com.ciop.opportunity.closed.v1"]
+    },
+    {
+      "capability_id": "proposal-management",
+      "name": "Proposal Management",
+      "version": "1.0.0",
+      "owner": "Revenue Operations",
+      "owns": ["Proposal", "ProposalVersion", "TermSelection", "ProposalDelivery", "SignatureReference", "Expiry"],
+      "depends_on": ["opportunity-management", "document-management", "workflow-approvals", "integration-hub"],
+      "publishes": ["com.ciop.proposal.approved.v1", "com.ciop.proposal.sent.v1"]
+    },
+    {
+      "capability_id": "calendar-meetings",
+      "name": "Calendar and Meetings",
+      "version": "1.0.0",
+      "owner": "Commercial Productivity",
+      "owns": ["Meeting", "ParticipantReference", "AvailabilityRequest", "ProviderEventReference", "MeetingOutcome", "ActionItemReference"],
+      "depends_on": ["crm", "integration-hub", "notification", "knowledge"],
+      "publishes": ["com.ciop.meeting.scheduled.v1", "com.ciop.meeting.completed.v1"]
+    },
+    {
+      "capability_id": "ai-assistant-panel",
+      "name": "AI Assistant Panel",
+      "version": "1.0.0",
+      "owner": "Commercial AI Experience",
+      "owns": ["AssistantSession", "Recommendation", "Draft", "Citation", "ToolInvocationReference", "EvaluationResult"],
+      "depends_on": ["commercial-ai-gateway", "knowledge", "audit-evidence"],
+      "publishes": ["com.ciop.ai.recommendation_created.v1", "com.ciop.ai.draft_applied.v1"]
+    },
+    {
+      "capability_id": "analytics",
+      "name": "Analytics",
+      "version": "1.0.0",
+      "owner": "Data and Intelligence",
+      "owns": ["MetricDefinition", "DimensionDefinition", "ProjectionDefinition", "DashboardDefinition", "DatasetPublication", "FreshnessState", "Anomaly", "ExportJob"],
+      "depends_on": ["event-bus", "warehouse", "identity"],
+      "publishes": ["com.ciop.analytics.anomaly_detected.v1", "com.ciop.analytics.projection_refreshed.v1"]
+    },
+    {
+      "capability_id": "document-management",
+      "name": "Document Management",
+      "version": "1.0.0",
+      "owner": "Content Platform",
+      "owns": ["DocumentMetadata", "DocumentVersion", "ObjectReference", "Classification", "RetentionState", "LegalHold", "ScanResult", "RenditionReference"],
+      "depends_on": ["object-storage", "search", "identity", "audit-evidence"],
+      "publishes": ["com.ciop.document.published.v1", "com.ciop.document.classified.v1"]
+    }
+  ]
+}

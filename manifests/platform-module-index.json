@@ -1,0 +1,86 @@
+{
+  "catalog_version": "1.0.0",
+  "scope": "phase-1-platform-capability-map",
+  "module_count": 43,
+  "domains": [
+    {
+      "domain_id": "commercial-foundation",
+      "name": "Commercial Foundation",
+      "modules": [
+        {"id": "F01", "name": "Tenant and Organization Management"},
+        {"id": "F02", "name": "Identity, Access and Delegation"},
+        {"id": "F03", "name": "Account and Customer 360"},
+        {"id": "F04", "name": "Contact and Relationship Management"},
+        {"id": "F05", "name": "Consent, Preference and Privacy"},
+        {"id": "F06", "name": "Product, Offer and Price Catalog"}
+      ]
+    },
+    {
+      "domain_id": "demand-marketing",
+      "name": "Demand and Marketing",
+      "modules": [
+        {"id": "M01", "name": "Market, Segment and Portfolio Planning"},
+        {"id": "M02", "name": "Audience and Segmentation"},
+        {"id": "M03", "name": "Marketing Planning and Budget"},
+        {"id": "M04", "name": "Campaign and Journey Management"},
+        {"id": "M05", "name": "Content, Digital Asset and Brand Management"},
+        {"id": "M06", "name": "Social Publishing and Community"},
+        {"id": "M07", "name": "Outreach and Sequence Management"},
+        {"id": "M08", "name": "Attribution, Experimentation and Marketing Performance"}
+      ]
+    },
+    {
+      "domain_id": "revenue-sales",
+      "name": "Revenue and Sales",
+      "modules": [
+        {"id": "R01", "name": "Lead and Demand Capture"},
+        {"id": "R02", "name": "Sales Engagement and Activity"},
+        {"id": "R03", "name": "Opportunity and Pipeline Management"},
+        {"id": "R04", "name": "Territory, Quota and Assignment"},
+        {"id": "R05", "name": "Forecasting and Revenue Intelligence"},
+        {"id": "R06", "name": "Configure, Price and Quote (CPQ)"},
+        {"id": "R07", "name": "Proposal, Contract and E-Signature"},
+        {"id": "R08", "name": "Partner, Channel and Deal Registration"}
+      ]
+    },
+    {
+      "domain_id": "customer-lifecycle",
+      "name": "Customer Lifecycle",
+      "modules": [
+        {"id": "C01", "name": "Customer Onboarding and Implementation"},
+        {"id": "C02", "name": "Customer Success and Adoption"},
+        {"id": "C03", "name": "Support, Case and Escalation Management"},
+        {"id": "C04", "name": "Renewals, Retention and Expansion"},
+        {"id": "C05", "name": "Voice of Customer and Experience Intelligence"},
+        {"id": "C06", "name": "Calendar, Meetings and Conversation Intelligence"}
+      ]
+    },
+    {
+      "domain_id": "intelligence-productivity",
+      "name": "Intelligence and Productivity",
+      "modules": [
+        {"id": "I01", "name": "Task, Work Queue and SLA Management"},
+        {"id": "I02", "name": "Knowledge and Sales Enablement"},
+        {"id": "I03", "name": "Document and Records Management"},
+        {"id": "I04", "name": "Analytics, Semantic Metrics and Data Products"},
+        {"id": "I05", "name": "Executive Command Center"}
+      ]
+    },
+    {
+      "domain_id": "platform-control-trust",
+      "name": "Platform Control and Trust",
+      "modules": [
+        {"id": "P01", "name": "Workflow, Rules and Approval Orchestration"},
+        {"id": "P02", "name": "Notification and Communication Delivery"},
+        {"id": "P03", "name": "Integration and Connector Hub"},
+        {"id": "P04", "name": "Search, Discovery and Retrieval"},
+        {"id": "P05", "name": "Commercial AI Gateway and Assistant Runtime"},
+        {"id": "P06", "name": "Administration and Tenant Control Plane"},
+        {"id": "P07", "name": "Capability, Extension and Plugin Registry"},
+        {"id": "P08", "name": "Governance, Audit, Evidence and Replay"},
+        {"id": "P09", "name": "Observability, Runtime Operations and Reliability"},
+        {"id": "P10", "name": "Data Governance, Quality and Lifecycle"}
+      ]
+    }
+  ]
+}

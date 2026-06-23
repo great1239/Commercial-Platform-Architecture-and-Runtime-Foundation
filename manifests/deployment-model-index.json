@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0.0",
+  "deployment_model_count": 6,
+  "portable_contracts": [
+    "container orchestration",
+    "transactional storage",
+    "object storage",
+    "cache",
+    "event backbone",
+    "workflow",
+    "identity",
+    "authorization policy",
+    "secrets and keys",
+    "search",
+    "telemetry",
+    "audit and evidence",
+    "artifact distribution"
+  ],
+  "deployment_models": [
+    {
+      "id": "saas",
+      "name": "SaaS",
+      "isolation": "Multi-tenant regional cells with logical and resource isolation.",
+      "operator": "Vendor",
+      "advantages": [
+        "lowest cost per tenant",
+        "rapid onboarding and releases",
+        "elastic shared capacity",
+        "central operations and recovery",
+        "consistent security baseline"
+      ],
+      "constraints": [
+        "strong logical tenant isolation required",
+        "noisy-neighbor controls required",
+        "regional residency limitations",
+        "limited tenant-specific maintenance and infrastructure customization"
+      ],
+      "infrastructure_needs": [
+        "global or regional edge",
+        "regional multi-zone cells",
+        "Kubernetes-compatible compute",
+        "managed transactional and asynchronous services",
+        "tenant directory and cell router",
+        "central CI/CD, secrets, observability, backup and recovery"
+      ],
+      "connectivity": "Broad provider connectivity under tenant and regional policy.",
+      "release_model": "Vendor progressive rollout by cell and tenant cohort.",
+      "recovery_model": "Multi-zone failover and cell-level restore with reconciliation."
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "isolation": "Dedicated tenant data, keys, network, capacity, and optional cluster/account.",
+      "operator": "Vendor or shared",
+      "advantages": [
+        "stronger dedicated isolation",
+        "private connectivity",
+        "enterprise identity integration",
+        "custom retention and recovery",
+        "predictable capacity"
+      ],
+      "constraints": [
+        "higher cost",
+        "fleet-management complexity",
+        "coordinated release windows",
+        "customer-specific dependencies",
+        "less pooled efficiency"
+      ],
+      "infrastructure_needs": [
+        "dedicated compute boundary",
+        "dedicated database and object storage",
+        "tenant-specific encryption keys",
+        "private link or VPN",
+        "enterprise identity federation",
+        "tenant-specific monitoring, backup and runbooks"
+      ],
+      "connectivity": "Private and explicitly approved enterprise connectivity.",
+      "release_model": "Customer-coordinated dedicated canary and change window.",
+      "recovery_model": "Tenant-specific restore or failover with approved RPO and RTO."
+    },
+    {
+      "id": "government",
+      "name": "Government",
+      "isolation": "Dedicated sovereign or government-authorized deployment.",
+      "operator": "Government, accredited operator, vendor, or shared",
+      "advantages": [
+        "jurisdictional control",
+        "dedicated audit and evidence",
+        "strong separation of duties",
+        "controlled egress",
+        "government records support"
+      ],
+      "constraints": [
+        "limited approved providers and regions",
+        "long accreditation and release timelines",
+        "restricted SaaS and AI connectivity",
+        "personnel restrictions",
+        "higher certification and continuity cost"
+      ],
+      "infrastructure_needs": [
+        "sovereign cloud or agency data center",
+        "dedicated application and data services",
+        "government identity and privileged access",
+        "HSM-backed key management",
+        "controlled egress and local service alternatives",
+        "immutable audit, records management and accredited recovery"
+      ],
+      "connectivity": "Restricted, allowlisted, inspected, or disconnected according to agency policy.",
+      "release_model": "Certified artifacts and agency-approved change windows.",
+      "recovery_model": "Sovereign continuity environment with evidence-preserving reopening."
+    },
+    {
+      "id": "on-premises",
+      "name": "On-Premises",
+      "isolation": "Customer-controlled facilities, network, data, keys, and operational boundary.",
+      "operator": "Customer with vendor application support",
+      "advantages": [
+        "customer control",
+        "local-system connectivity",
+        "strict residency",
+        "no mandatory public-cloud dependency",
+        "reuse of customer operations tooling"
+      ],
+      "constraints": [
+        "customer infrastructure responsibility",
+        "heterogeneous environments",
+        "slower upgrades",
+        "limited vendor telemetry",
+        "customer operational maturity affects reliability"
+      ],
+      "infrastructure_needs": [
+        "supported local container platform",
+        "highly available local data and asynchronous services",
+        "local identity, policy, secrets, keys, audit and evidence",
+        "private artifact registry",
+        "customer observability and SIEM",
+        "local backup and disaster recovery"
+      ],
+      "connectivity": "Customer-controlled local and approved external connectivity.",
+      "release_model": "Signed artifact import or private registry through customer change control.",
+      "recovery_model": "Customer-operated recovery using vendor-certified invariant tests."
+    },
+    {
+      "id": "hybrid-cloud",
+      "name": "Hybrid Cloud",
+      "isolation": "Policy-defined split between cloud and customer-local planes.",
+      "operator": "Shared between vendor and customer",
+      "advantages": [
+        "local sensitive-data execution",
+        "managed cloud services where permitted",
+        "phased cloud migration",
+        "low-latency local integration",
+        "workload placement by policy"
+      ],
+      "constraints": [
+        "network partitions",
+        "split incident ownership",
+        "strict cross-boundary data design",
+        "version skew",
+        "reconciliation complexity",
+        "higher dual-platform cost"
+      ],
+      "infrastructure_needs": [
+        "cloud control or management plane",
+        "local data-plane cluster",
+        "secure outbound channel",
+        "local durable workflow, queue and connector services",
+        "data-classification gateway",
+        "store-and-forward synchronization and unified observability"
+      ],
+      "connectivity": "Outbound secure channel, private link, VPN, or approved relay.",
+      "release_model": "Compatible staged rollout across cloud and local planes.",
+      "recovery_model": "Independent plane recovery followed by deterministic reconciliation."
+    },
+    {
+      "id": "air-gapped",
+      "name": "Air-Gapped Environments",
+      "isolation": "Fully isolated local environment with no direct external network dependency.",
+      "operator": "Accredited local team",
+      "advantages": [
+        "maximum local control",
+        "no internet service dependency",
+        "classified-network suitability",
+        "deterministic local runtime",
+        "governed offline transfer"
+      ],
+      "constraints": [
+        "no online services or feeds",
+        "manual artifact and certificate processes",
+        "delayed remediation and support",
+        "local substitute required for every mandatory service",
+        "fixed local capacity",
+        "highest lifecycle cost"
+      ],
+      "infrastructure_needs": [
+        "offline container platform and network services",
+        "complete local data, workflow, search and observability stack",
+        "local identity, policy, secrets, HSM, audit and evidence",
+        "offline artifact registry",
+        "controlled import and export stations",
+        "local AI or disabled AI",
+        "offline backup and recovery environment"
+      ],
+      "connectivity": "No direct external connectivity; signed and approved offline transfer only.",
+      "release_model": "Signed offline media, quarantine, verification, staging and local approval.",
+      "recovery_model": "Fully local restoration with no internet, vendor-secret, or online-license dependency."
+    }
+  ]
+}
